@@ -37,28 +37,38 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
+  gap: 20px;
+  flex-wrap: nowrap;
+  padding: 10px 24px;
+}
+
+.nav-logo {
+  flex-shrink: 0;
+  line-height: 0;
 }
 
 .nav-logo img {
-  height: 200px;
+  height: 54px;
   width: auto;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 4px;
   list-style: none;
 }
 
 .nav-links a {
+  display: inline-block;
+  white-space: nowrap;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--blue);
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: 6px;
   transition: all 0.2s;
   letter-spacing: 0.3px;
@@ -84,6 +94,21 @@ nav {
 
 .nav-links .btn-donate:hover {
   background: #c85e20;
+}
+
+/* On narrower screens the links drop to their own row as whole pills,
+   so labels never wrap mid-phrase */
+@media (max-width: 1024px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+    padding: 10px 16px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
 /* ===== BUTTONS ===== */
@@ -277,7 +302,7 @@ footer {
 
 /* Mobile responsive nav */
 @media (max-width: 768px) {
-  .nav-links { display: none; }
+  .nav-links a { padding: 7px 9px; font-size: 0.82rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .page-hero h1 { font-size: 1.7rem; }
 }
